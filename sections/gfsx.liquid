@@ -287,6 +287,7 @@
       padding: clamp(48px, 6vw, 92px) 0;
     }
     .bernard__wrap{ width:min(1160px, 92%); margin:0 auto; }
+    .bernard{ overflow-x:hidden; overflow-x:clip; }
 
     .bernard__eyebrow{ display:block; text-align:center; font-weight:900; letter-spacing:.14em; text-transform:uppercase; opacity:.72; margin-bottom:8px; }
     .bernard__title{ text-align:center; font-weight:950; font-size:clamp(40px, 6.2vw, 72px); line-height:1.04; letter-spacing:-.02em; margin:0 0 6px; }
@@ -294,7 +295,7 @@
 
     /* Intro Carousel */
     .bernard-intro{ margin: 10px 0 18px; }
-    .bernard-intro__frame{ position:relative; border-radius: calc(var(--bernard-radius) + 6px); }
+    .bernard-intro__frame{ position:relative; border-radius: calc(var(--bernard-radius) + 6px); overflow:hidden; }
     .bernard-intro__frame::before,.bernard-intro__frame::after{
       content:""; position:absolute; top:0; bottom:0; width: 36px; pointer-events:none; z-index:2; opacity:0; transition: opacity .25s ease;
     }
@@ -309,20 +310,18 @@
     @media (max-width: 879px){
       .bernard-intro__frame::before,.bernard-intro__frame::after{ opacity:1; }
       .bernard-intro__grid{
-        --intro-side-gutter: clamp(14px, 4vw, 24px);
-        --intro-card-width: min(calc(100% - (var(--intro-side-gutter) * 2)), 560px);
         display:flex; overflow-x:auto; gap:var(--bernard-gap);
-        padding: 2px calc((100% - var(--intro-card-width)) / 2) 14px;
+        padding: 2px 0 14px;
         scroll-snap-type:x mandatory;
-        scroll-padding-inline: calc((100% - var(--intro-card-width)) / 2);
+        scroll-padding-inline: 0;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior-x: contain;
         scrollbar-width:none;
       }
       .bernard-intro__grid::-webkit-scrollbar{ display:none; }
       .intro-card{
-        flex: 0 0 var(--intro-card-width);
-        scroll-snap-align:center;
+        flex: 0 0 100%;
+        scroll-snap-align:start;
         scroll-snap-stop: always;
       }
       .bernard-intro__hint{
@@ -412,7 +411,7 @@
     }
     .bernard-progress__top{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; }
     .bernard-progress__step{ font-weight:950; }
-    .bernard-progress__msg{ color: var(--bernard-muted); font-weight:850; }
+    .bernard-progress__msg{ color: var(--bernard-muted); font-weight:850; flex:1 1 16rem; min-width:0; }
     .bernard-progress__bar{
       height: 10px;
       border-radius: 999px;
@@ -430,7 +429,7 @@
 
     /* Labels + premium badge */
     .bernard-label{
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
       font-weight:900; margin:12px 0 6px; letter-spacing:-.005em;
     }
     .bernard-label--primary{ font-weight:950; }
@@ -649,7 +648,7 @@
       .bernard{ padding-bottom: calc(clamp(48px, 6vw, 92px) + 86px); }
     }
     .bernard-sticky__inner{
-      width: min(980px, 92%);
+      width: min(980px, calc(100% - 24px));
       margin: 0 auto;
       display:flex; align-items:center; justify-content:space-between; gap:12px;
       padding: 12px 12px;
@@ -664,12 +663,13 @@
       transition: transform .22s ease, opacity .22s ease;
     }
     .bernard-sticky.is-visible .bernard-sticky__inner{ transform: translateY(0); opacity: 1; }
+    .bernard-sticky__left{ min-width:0; flex:1 1 auto; }
     .bernard-sticky__label{ font-weight: 950; letter-spacing: -.01em; line-height: 1.1; }
     .bernard-sticky__meta{ display:flex; align-items:center; gap:8px; font-weight:850; color:var(--bernard-muted); font-size:.95rem; margin-top:2px; flex-wrap:wrap; }
     .bernard-sticky__price{ color: var(--bernard-txt); font-weight: 950; }
     .bernard-sticky__dot{ opacity:.55; }
     .bernard-sticky__btn{
-      border:0; cursor:pointer; border-radius:14px;
+      flex:0 0 auto; border:0; cursor:pointer; border-radius:14px;
       padding: 12px 14px; font-weight: 950; color:#fff;
       background:
         radial-gradient(120% 100% at 0% 0%, color-mix(in oklab, var(--bernard-accent) 94%, #fff) 0%, transparent 60%),
@@ -680,6 +680,15 @@
     }
     .bernard-sticky__btn:hover{ filter:brightness(1.03); box-shadow: 0 20px 44px color-mix(in oklab, var(--bernard-accent) 28%, transparent); }
     .bernard-sticky__btn:active{ transform: translateY(1px); }
+
+    @media (max-width: 479px){
+      .bernard-sticky__inner{
+        width: calc(100% - 20px);
+        display:grid;
+        grid-template-columns:minmax(0, 1fr);
+      }
+      .bernard-sticky__btn{ width:100%; }
+    }
 
     /* Entrance */
     .bernard-animate{ opacity:0; transform: translateY(10px); transition: opacity .55s ease, transform .55s ease; will-change: transform, opacity; }
